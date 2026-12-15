@@ -1,0 +1,32 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="RWND Tracker" Manufacturer="RWND Tracker contributors" Version="$(Version)" Language="1033" Scope="perUser" UpgradeCode="94108F36-37BA-432D-A2C5-6AF32BED01AA">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of RWND Tracker is already installed." />
+    <Icon Id="Tracker.ico" SourceFile="$(Icon)" />
+    <Property Id="ARPPRODUCTICON" Value="Tracker.ico" />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="Apps" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="RWND Tracker">
+          <Component Id="Tracker" Guid="5D01FD2D-B60A-42DB-8806-E27779CFC944">
+            <RegistryValue Root="HKCU" Key="Software\RWND Tracker" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" KeyPath="yes" />
+            <File Id="TrackerExe" Source="$(Payload)\rwnd-tracker.exe" />
+            <RemoveFolder Id="RemoveTracker" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="Menu" Name="RWND Tracker">
+        <Component Id="Shortcuts" Guid="590231D3-780C-4D8B-A37E-107050B9348D">
+          <Shortcut Id="Start" Name="RWND Tracker" Target="[#TrackerExe]" Arguments="--show" WorkingDirectory="INSTALLFOLDER" />
+          <RemoveFolder Id="RemoveMenu" On="uninstall" />
+          <RegistryValue Root="HKCU" Key="Software\RWND Tracker" Name="Menu" Value="1" Type="integer" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Main">
+      <ComponentRef Id="Tracker" />
+      <ComponentRef Id="Shortcuts" />
+    </Feature>
+  </Package>
+</Wix>

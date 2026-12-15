@@ -1,0 +1,13 @@
+[package]
+name = "rwnd-watcher"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Capa Win32 pasiva: detección de ventana de juego, foco, geometría y hotkeys globales. Sin lectura de memoria ni inyección."
+
+[dependencies]
+rwnd-core = { path = "../rwnd-core" }
+tracing = { workspace = true }
+
+[features]
+verify-ui = []

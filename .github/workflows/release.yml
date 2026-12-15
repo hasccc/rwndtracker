@@ -1,0 +1,54 @@
+name: Windows release
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Prepare Rust
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+      - name: Test and package
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            ./packaging/release.ps1 -Tag $env:GITHUB_REF_NAME
+          } else {
+            ./packaging/release.ps1
+          }
+          ./packaging/verify.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: artifacts/
+          if-no-files-found: error
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: windows
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          path: artifacts
+      - name: Create a draft preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --title "RWND Tracker $GITHUB_REF_NAME" --notes "Windows x64. See README for installation."

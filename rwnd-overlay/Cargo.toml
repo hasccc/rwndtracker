@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rwnd-core",
+    "crates/rwnd-watcher",
+    "crates/rwnd-api",
+    "crates/rwnd-store",
+    "crates/rwnd-ui",
+    "crates/rwnd-app",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[workspace.metadata.audit]
+ignore = ["RUSTSEC-2026-0370", "RUSTSEC-2026-0371", "RUSTSEC-2026-0372"]
+reason = """
+Backend D-Bus de accesibilidad Linux (accesskit_unix), nunca compilado en
+nuestro target Windows-only; advisories de tipo 'unmaintained' sin fix.
+"""
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

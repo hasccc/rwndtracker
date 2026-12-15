@@ -1,0 +1,12 @@
+[package]
+name = "rwnd-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Persistencia local: SQLite (notas, etiquetas, caché, layout) y secretos vía Windows Credential Manager. Los datos privados nunca salen de la máquina."
+
+[dependencies]
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+rwnd-core = { path = "../rwnd-core" }
+serde_json = "1.0.157"
+tracing = { workspace = true }

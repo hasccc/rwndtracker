@@ -1,0 +1,16 @@
+.build/
+/GitHub/
+artifacts/
+.vs/
+.codex/
+.agents/
+.opencode/
+.skills.json
+target/
+node_modules/
+*.log
+*.db*
+*.png
+*.pdb
+*.user
+config.toml

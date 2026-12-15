@@ -1,0 +1,13 @@
+[package]
+name = "rwnd-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "UI del overlay con egui: cabecera, tabla 5v5, panel de sesión/notas, modo streamer. Consume los puertos de rwnd-core, nunca implementaciones concretas."
+
+[dependencies]
+egui = "0.38.0"
+rwnd-core = { path = "../rwnd-core" }
+
+[dev-dependencies]
+rwnd-api = { path = "../rwnd-api" }
